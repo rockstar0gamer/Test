@@ -1,0 +1,3290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Kaccāna • Clarification & Insight</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #0b0c10;
+      --bg-surface: #12141c;
+      --bg-elevated: #181b26;
+      --bg-hover: #1f2332;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --brand-maroon: #7a1118;
+      --brand-maroon-light: #a31922;
+      --brand-gold: #d4a137;
+      --accent-emerald: #10b981;
+      --accent-emerald-soft: rgba(16, 185, 129, 0.14);
+      --danger: #ef4444;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --header-h: 54px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100dvh;
+      max-height: 100dvh;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+      line-height: 1.45;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* ================= LOCK SCREEN ================= */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: radial-gradient(circle at 50% 15%, #1c1522 0%, #0b0c10 68%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .lock-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 410px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 28px 22px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .lock-brand-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .lock-logo-badge {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      background: #f5f2eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(122, 17, 24, 0.18);
+      margin-bottom: 12px;
+    }
+
+    .lock-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #f8f5ee;
+      line-height: 1.15;
+    }
+
+    .lock-subtitle {
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-gold);
+      margin-top: 3px;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .text-input {
+      width: 100%;
+      background: var(--bg-base);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 11px 40px 11px 13px;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .text-input:focus {
+      border-color: var(--brand-gold);
+      box-shadow: 0 0 0 3px rgba(212, 161, 55, 0.15);
+    }
+
+    .eye-btn {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+    }
+
+    .unlock-btn {
+      width: 100%;
+      margin-top: 6px;
+      padding: 12px 16px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--brand-maroon) 0%, #580b10 100%);
+      border: 1px solid rgba(212, 161, 55, 0.35);
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s, filter 0.2s;
+    }
+
+    .unlock-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    .unlock-btn:active {
+      transform: scale(0.985);
+    }
+
+    .lock-note {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .lock-error {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      display: none;
+    }
+
+    .lock-footer {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* ================= CLEAN TOP NAVBAR ================= */
+    .topbar {
+      height: var(--header-h);
+      flex-shrink: 0;
+      z-index: 200;
+      background: rgba(11, 12, 16, 0.96);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      gap: 10px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .hamburger-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: transparent;
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .hamburger-btn:hover {
+      background: var(--bg-elevated);
+      border-color: var(--border-subtle);
+    }
+
+    .hamburger-btn span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease, width 0.25s ease;
+      transform-origin: center;
+    }
+
+    .hamburger-btn.active span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger-btn.active span:nth-child(2) {
+      opacity: 0;
+      width: 0;
+    }
+
+    .hamburger-btn.active span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      text-decoration: none;
+    }
+
+    .brand-icon-wrap {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: #f5f2eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-name {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #f8f5ee;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .signin-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .signin-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--brand-gold);
+    }
+
+    .profile-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px 4px 5px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      max-width: 145px;
+    }
+
+    .profile-chip-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--brand-maroon);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .profile-chip-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-chip-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* ================= SLIDE-OUT MENU DRAWER (ISOLATED SCROLL) ================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      touch-action: none;
+      overscroll-behavior: contain;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .nav-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 310;
+      width: min(320px, 86vw);
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-strong);
+      transform: translateX(-100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .nav-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      height: var(--header-h);
+      padding: 0 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .drawer-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .drawer-section-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .subject-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .subject-item {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .subject-item:hover {
+      background: var(--bg-hover);
+    }
+
+    .subject-item.active {
+      border-color: var(--brand-gold);
+      background: rgba(212, 161, 55, 0.09);
+    }
+
+    .subject-item-info {
+      min-width: 0;
+    }
+
+    .subject-item-name {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .subject-item-meta {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .radio-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--text-muted);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .subject-item.active .radio-dot {
+      border-color: var(--brand-gold);
+    }
+
+    .subject-item.active .radio-dot::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand-gold);
+    }
+
+    .vault-menu-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .drawer-action-btn {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .drawer-action-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .drawer-action-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .drawer-action-btn.danger-tone {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.25);
+    }
+
+    .folder-config-box {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .folder-config-box.open {
+      display: flex;
+    }
+
+    .mini-input {
+      width: 100%;
+      background: var(--bg-base);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .mini-save-btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      background: var(--brand-maroon);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ================= FLEX SHELL (PLAYER FIXED + LECTURE BOX INDEPENDENT SCROLL) ================= */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+    }
+
+    .app-main {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .upper-deck {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.22s ease;
+    }
+
+    /* Minimized Upper Deck when User Expands Lecture List to Fullscreen */
+    .app-main.lectures-expanded .upper-deck {
+      display: none;
+    }
+
+    /* ================= VIDEO PLAYER & SINGLE-TAP HUD ================= */
+    .player-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 42dvh;
+      background: #000;
+      overflow: hidden;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .video-element {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #000;
+      cursor: pointer;
+    }
+
+    .player-hud-top,
+    .player-center-play,
+    .player-hud-bottom {
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .player-wrapper.hud-hidden .player-hud-top,
+    .player-wrapper.hud-hidden .player-center-play,
+    .player-wrapper.hud-hidden .player-hud-bottom {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
+    .player-hud-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 10px 14px 22px;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.78) 0%, transparent 100%);
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .player-hud-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    }
+
+    .player-center-play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: transparent;
+      border: none;
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.75));
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .player-center-play:active {
+      transform: translate(-50%, -50%) scale(0.92);
+    }
+
+    .player-center-play.playing-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .player-hud-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 18px 10px 8px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 6;
+    }
+
+    .seek-row {
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .seek-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.28);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .seek-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.8);
+      cursor: pointer;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .controls-left, .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .p-icon-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      padding: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.94;
+      transition: opacity 0.15s, transform 0.12s;
+    }
+
+    .p-icon-btn:hover {
+      opacity: 1;
+    }
+
+    .p-icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    .time-readout {
+      font-size: 0.72rem;
+      font-variant-numeric: tabular-nums;
+      color: rgba(255, 255, 255, 0.92);
+      white-space: nowrap;
+    }
+
+    /* Custom Speed Increaser / Decreaser Stepper Bar (1x to 3x, step 0.5) */
+    .speed-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(18, 20, 28, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 7px;
+      overflow: hidden;
+      height: 24px;
+    }
+
+    .speed-step-btn {
+      background: transparent;
+      border: none;
+      color: #fff;
+      width: 22px;
+      height: 100%;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+
+    .speed-step-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .speed-step-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .speed-val-label {
+      padding: 0 6px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--brand-gold);
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+      line-height: 22px;
+      white-space: nowrap;
+    }
+
+    .player-empty-state {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      background: radial-gradient(circle at center, #161924 0%, #0b0c10 100%);
+      z-index: 4;
+    }
+
+    .player-empty-state.hidden {
+      display: none;
+    }
+
+    .resume-pill {
+      margin-top: 10px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(212, 161, 55, 0.14);
+      border: 1px solid rgba(212, 161, 55, 0.35);
+      color: #f8e5b5;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      max-width: 90%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ================= COMPACT NOW-PLAYING & REFERENCE CONTROLS ================= */
+    .now-playing-strip {
+      padding: 8px 14px 7px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .now-playing-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .compact-controls-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .micro-toggle-btn {
+      background: none;
+      border: none;
+      padding: 2px 0;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.15s;
+    }
+
+    .micro-toggle-btn.active {
+      color: var(--text-primary);
+    }
+
+    .micro-toggle-btn.active .check-mark {
+      color: var(--brand-gold);
+    }
+
+    .micro-nav-btn {
+      background: none;
+      border: none;
+      padding: 2px 0;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.15s;
+    }
+
+    .micro-nav-btn:hover:not(:disabled) {
+      color: var(--text-primary);
+    }
+
+    .micro-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* ================= INDEPENDENT SCROLLABLE LECTURE SECTION ================= */
+    .library-section {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 12px 12px;
+      overflow: hidden;
+    }
+
+    .search-box-wrap {
+      flex-shrink: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 0 8px 0 10px;
+      margin-bottom: 10px;
+      gap: 4px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box-wrap:focus-within {
+      border-color: var(--brand-gold);
+      box-shadow: 0 0 0 3px rgba(212, 161, 55, 0.12);
+    }
+
+    .search-icon {
+      color: var(--text-muted);
+      flex-shrink: 0;
+      display: flex;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      padding: 9px 6px;
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-clear-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px 5px;
+      font-size: 1rem;
+      display: none;
+    }
+
+    .search-clear-btn.visible {
+      display: inline-flex;
+    }
+
+    .bar-tool-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      border-radius: 8px;
+      width: 30px;
+      height: 30px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .bar-tool-btn:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .bar-tool-btn.active {
+      color: var(--brand-gold);
+      background: rgba(212, 161, 55, 0.12);
+      border-color: rgba(212, 161, 55, 0.3);
+    }
+
+    /* Independently Scrollable Boxed Lecture Playlist */
+    .lecture-box-container {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .lecture-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .lecture-row:last-child {
+      border-bottom: none;
+    }
+
+    .lecture-row:hover {
+      background: var(--bg-hover);
+    }
+
+    .lecture-row.is-watched {
+      background: rgba(16, 185, 129, 0.03);
+      box-shadow: inset 3px 0 0 rgba(16, 185, 129, 0.55);
+    }
+
+    .lecture-row.is-watched .lecture-title {
+      color: var(--text-secondary);
+      opacity: 0.8;
+    }
+
+    .lecture-row.is-playing {
+      background: rgba(212, 161, 55, 0.09);
+      box-shadow: inset 3px 0 0 var(--brand-gold);
+    }
+
+    .lecture-row.is-playing .lecture-title {
+      color: #fff;
+      opacity: 1;
+      font-weight: 600;
+    }
+
+    .lecture-row-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .watch-indicator {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.8px solid var(--border-strong);
+      background: var(--bg-base);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .lecture-row.is-watched .watch-indicator {
+      background: var(--accent-emerald-soft);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    .lecture-row.is-playing .watch-indicator {
+      background: rgba(212, 161, 55, 0.18);
+      border-color: var(--brand-gold);
+      color: var(--brand-gold);
+    }
+
+    .lecture-title {
+      font-size: 0.87rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      word-break: break-word;
+      line-height: 1.38;
+    }
+
+    .row-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: transparent;
+    }
+
+    .row-progress-fill {
+      height: 100%;
+      background: var(--brand-gold);
+      transition: width 0.25s ease;
+    }
+
+    .lecture-row.is-watched .row-progress-fill {
+      background: var(--accent-emerald);
+    }
+
+    .row-star-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.15s, color 0.15s;
+    }
+
+    .row-star-btn:hover {
+      color: var(--brand-gold);
+      transform: scale(1.12);
+    }
+
+    .row-star-btn.starred {
+      color: var(--brand-gold);
+    }
+
+    .empty-list-msg {
+      padding: 32px 16px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+
+    /* ================= MODALS (MANUAL ACCOUNT CREATION & PROFILE) ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(0, 0, 0, 0.74);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overscroll-behavior: contain;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 430px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .profile-hero-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .profile-avatar-lg {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--brand-maroon);
+      border: 2px solid var(--brand-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .profile-avatar-lg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-handle-input {
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      width: 100%;
+      margin-bottom: 5px;
+    }
+
+    .autosync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      color: var(--accent-emerald);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 8px var(--accent-emerald);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .stat-num.watched-col {
+      color: var(--accent-emerald);
+    }
+
+    .stat-num.rem-col {
+      color: var(--brand-gold);
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .overall-bar-wrap {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .overall-bar-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .overall-bar-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--bg-base);
+      overflow: hidden;
+    }
+
+    .overall-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--brand-maroon-light), var(--brand-gold));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .subject-stats-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .subject-stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      padding: 7px 10px;
+      background: var(--bg-elevated);
+      border-radius: 8px;
+      gap: 8px;
+    }
+
+    .subject-stat-row span:first-child {
+      color: var(--text-secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .subject-stat-row span:last-child {
+      font-weight: 600;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .avatar-picker-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .avatar-option {
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--bg-base);
+      border: 2px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .avatar-option:hover {
+      transform: scale(1.05);
+    }
+
+    .avatar-option.selected {
+      border-color: var(--brand-gold);
+    }
+
+    .upload-photo-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--bg-base);
+      border: 1px solid var(--border-strong);
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+
+    .profile-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media (min-width: 768px) {
+      .topbar {
+        padding: 0 20px;
+      }
+      .player-wrapper {
+        max-height: 48dvh;
+      }
+      .library-section {
+        padding: 12px 16px 16px;
+      }
+      .now-playing-strip {
+        padding: 10px 16px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= LOCK SCREEN (WIPES COMPLETELY ON BROWSER CLOSE) ================= -->
+  <div id="lockScreen" class="lock-screen">
+    <div class="lock-card">
+      <div class="lock-brand-header">
+        <div class="lock-logo-badge" aria-hidden="true">
+          <svg width="48" height="48" viewBox="0 0 100 100" fill="none">
+            <path d="M47 10 C35 24, 18 36, 18 56 C18 71, 29 81, 43 81 L45 73 C35 72, 27 65, 27 55 C27 42, 39 31, 47 21 Z" fill="#7A1118"/>
+            <path d="M47 21 C38 32, 26 43, 26 55 C26 66, 35 73, 45 74 L48 63 C40 62, 35 58, 35 51 C35 43, 42 36, 47 30 Z" fill="#680D13"/>
+            <path d="M47 26 Q36 36 28 42 M46 39 Q34 47 24 52 M45 53 Q34 60 26 64 M44 65 Q36 70 31 73" stroke="#F5F2EB" stroke-width="2.1" stroke-linecap="round"/>
+            <path d="M48 16 L43 79 L38 92 L46 86 L49 80 L47 77 L50 18 Z" fill="#7A1118"/>
+            <circle cx="44.2" cy="82.5" r="1.4" fill="#F5F2EB"/>
+            <path d="M51 54 C54 36, 67 24, 83 18 C79 31, 74 42, 65 48 L72 47 C67 56, 60 62, 51 64 L58 63 C54 71, 48 76, 41 78 C45 70, 49 62, 51 54 Z" fill="#D4A137"/>
+            <path d="M45 74 C53 56, 65 37, 81 20" stroke="#F5F2EB" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h1 class="lock-title">Kaccāna</h1>
+        <div class="lock-subtitle">Clarification &amp; Insight</div>
+      </div>
+
+      <form id="unlockForm" autocomplete="off">
+        <div class="field-group">
+          <label class="field-label" for="apiKeyInput">
+            <span>Google Drive API Key</span>
+          </label>
+          <div class="input-wrap">
+            <input id="apiKeyInput" name="k_session_key_field" class="text-input" type="password" autocomplete="new-password" placeholder="••••••••••••" required />
+            <button type="button" id="toggleKeyVis" class="eye-btn" aria-label="Show or hide API key">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="rootFolderInput">
+            <span>Password</span>
+          </label>
+          <div class="input-wrap">
+            <input id="rootFolderInput" name="k_session_pwd_field" class="text-input" type="password" autocomplete="new-password" placeholder="••••••••••••" required />
+            <button type="button" id="togglePwdVis" class="eye-btn" aria-label="Show or hide password">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="unlock-btn" id="unlockSubmitBtn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+          </svg>
+          <span>Unlock Kaccāna</span>
+        </button>
+
+        <div id="lockError" class="lock-error"></div>
+      </form>
+
+      <div class="lock-note">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:1px;">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <span>For security, credentials are kept in session memory only and wiped automatically when you close this browser.</span>
+      </div>
+
+      <div class="lock-footer">
+        &copy; Kaccāna 2026 &bull; All Rights Reserved
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SLIDE-OUT MENU DRAWER (ISOLATED SCROLL) ================= -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="navDrawer" class="nav-drawer" aria-label="Study Menu">
+    <div class="drawer-header">
+      <div class="brand-lockup">
+        <div class="brand-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 100 100" fill="none">
+            <path d="M47 10 C35 24, 18 36, 18 56 C18 71, 29 81, 43 81 L45 73 C35 72, 27 65, 27 55 C27 42, 39 31, 47 21 Z" fill="#7A1118"/>
+            <path d="M48 16 L43 79 L38 92 L46 86 L49 80 L47 77 L50 18 Z" fill="#7A1118"/>
+            <path d="M51 54 C54 36, 67 24, 83 18 C79 31, 74 42, 65 48 L72 47 C67 56, 60 62, 51 64 L58 63 C54 71, 48 76, 41 78 C45 70, 49 62, 51 54 Z" fill="#D4A137"/>
+          </svg>
+        </div>
+        <span class="brand-name" style="font-size:1.05rem;">Kaccāna</span>
+      </div>
+      <button id="drawerCloseBtn" class="drawer-close" aria-label="Close menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div id="drawerBody" class="drawer-body">
+      <div>
+        <div class="drawer-section-title">
+          <span>Subjects &amp; Courses</span>
+          <span id="drawerTotalBadge" style="color:var(--brand-gold);">0/0</span>
+        </div>
+        <div id="subjectListContainer" class="subject-list"></div>
+      </div>
+
+      <div>
+        <div class="drawer-section-title">
+          <span>Vault &amp; Sync Controls</span>
+        </div>
+        <div class="vault-menu-card">
+          <button type="button" id="menuSyncBtn" class="drawer-action-btn">
+            <span class="drawer-action-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <polyline points="1 20 1 14 7 14"></polyline>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+              </svg>
+              <span>Refresh &amp; Sync Index</span>
+            </span>
+            <span id="menuSyncStatus" style="font-size:0.72rem; color:var(--accent-emerald);">Auto</span>
+          </button>
+
+          <button type="button" id="toggleFolderCfgBtn" class="drawer-action-btn">
+            <span class="drawer-action-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <span>External Sources</span>
+            </span>
+            <span style="font-size:0.74rem; color:var(--text-secondary);">Edit</span>
+          </button>
+
+          <div id="folderConfigBox" class="folder-config-box">
+            <input id="drawerRootFolderInput" class="mini-input" type="password" autocomplete="new-password" placeholder="Source Password / ID" />
+            <input id="drawerOAuthClientInput" class="mini-input" type="text" autocomplete="off" placeholder="Optional Cloud Client ID" />
+            <button type="button" id="saveFolderCfgBtn" class="mini-save-btn">Save &amp; Reload</button>
+          </div>
+
+          <button type="button" id="menuLockBtn" class="drawer-action-btn danger-tone">
+            <span class="drawer-action-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <span>Lock Portal</span>
+            </span>
+            <span style="font-size:0.72rem;">Wipe</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= APP VIEWPORT SHELL ================= -->
+  <div class="app-shell">
+    <!-- Clean Top Navigation Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="menuToggleBtn" class="hamburger-btn" aria-label="Open menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <a href="#top" class="brand-lockup" onclick="event.preventDefault();">
+          <div class="brand-icon-wrap" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 100 100" fill="none">
+              <path d="M47 10 C35 24, 18 36, 18 56 C18 71, 29 81, 43 81 L45 73 C35 72, 27 65, 27 55 C27 42, 39 31, 47 21 Z" fill="#7A1118"/>
+              <path d="M47 21 C38 32, 26 43, 26 55 C26 66, 35 73, 45 74 L48 63 C40 62, 35 58, 35 51 C35 43, 42 36, 47 30 Z" fill="#680D13"/>
+              <path d="M47 26 Q36 36 28 42 M46 39 Q34 47 24 52 M45 53 Q34 60 26 64" stroke="#F5F2EB" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M48 16 L43 79 L38 92 L46 86 L49 80 L47 77 L50 18 Z" fill="#7A1118"/>
+              <path d="M51 54 C54 36, 67 24, 83 18 C79 31, 74 42, 65 48 L72 47 C67 56, 60 62, 51 64 L58 63 C54 71, 48 76, 41 78 C45 70, 49 62, 51 54 Z" fill="#D4A137"/>
+            </svg>
+          </div>
+          <span class="brand-name">Kaccāna</span>
+        </a>
+      </div>
+
+      <div class="topbar-right">
+        <button id="headerAuthBtn" class="signin-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>Sign In</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Study Workspace -->
+    <main id="appMain" class="app-main">
+      <!-- Fixed Upper Deck (Player + Compact Controls; Minimizes when Lecture Box is Expanded) -->
+      <div class="upper-deck">
+        <section id="playerWrapper" class="player-wrapper">
+          <video id="videoPlayer" class="video-element" playsinline preload="metadata"></video>
+
+          <div id="playerEmptyState" class="player-empty-state">
+            <div style="font-size:0.96rem; font-weight:600; color:var(--text-primary);">Select a Lecture</div>
+            <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:4px; max-width:300px;">
+              Choose any lecture below to begin streaming.
+            </div>
+            <button id="resumeQuickBtn" class="resume-pill" style="display:none;"></button>
+          </div>
+
+          <div class="player-hud-top">
+            <div id="playerHudTitle" class="player-hud-title">Ready</div>
+          </div>
+
+          <button id="centerPlayBtn" class="player-center-play" aria-label="Play or Pause">
+            <svg id="centerPlaySvg" width="52" height="52" viewBox="0 0 24 24" fill="#FFFFFF">
+              <polygon points="6,3 21,12 6,21"></polygon>
+            </svg>
+          </button>
+
+          <div class="player-hud-bottom" id="playerHudBottom">
+            <div class="seek-row">
+              <input id="seekSlider" class="seek-slider" type="range" min="0" max="1000" value="0" aria-label="Seek video" />
+            </div>
+            <div class="controls-row">
+              <div class="controls-left">
+                <button id="barPlayBtn" class="p-icon-btn" aria-label="Play or Pause">
+                  <svg id="barPlaySvg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="6,4 20,12 6,20"></polygon>
+                  </svg>
+                </button>
+                <span id="timeReadout" class="time-readout">0:00 / 0:00</span>
+              </div>
+
+              <div class="controls-right">
+                <!-- Square-Bracket Rewind 10s Icon (Non-Circular) -->
+                <button id="rewind10Btn" class="p-icon-btn" title="Rewind 10s" aria-label="Rewind 10 seconds">
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+                    <polyline points="8 3 4 6.5 8 10"></polyline>
+                    <path d="M5 6.5H19V19.5H5V13"></path>
+                    <text x="12.5" y="15.5" text-anchor="middle" font-size="6.8" font-weight="700" fill="currentColor" stroke="none">10</text>
+                  </svg>
+                </button>
+
+                <!-- Square-Bracket Forward 10s Icon (Non-Circular) -->
+                <button id="forward10Btn" class="p-icon-btn" title="Forward 10s" aria-label="Forward 10 seconds">
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+                    <polyline points="16 3 20 6.5 16 10"></polyline>
+                    <path d="M19 6.5H5V19.5H19V13"></path>
+                    <text x="11.5" y="15.5" text-anchor="middle" font-size="6.8" font-weight="700" fill="currentColor" stroke="none">10</text>
+                  </svg>
+                </button>
+
+                <!-- Custom Playback Speed Increaser / Decreaser Bar (1x to 3x, Step 0.5) -->
+                <div class="speed-stepper" role="group" aria-label="Playback speed">
+                  <button type="button" id="speedDownBtn" class="speed-step-btn" title="Decrease speed by 0.5x" aria-label="Decrease speed">&minus;</button>
+                  <span id="speedValLabel" class="speed-val-label">1x</span>
+                  <button type="button" id="speedUpBtn" class="speed-step-btn" title="Increase speed by 0.5x" aria-label="Increase speed">+</button>
+                </div>
+
+                <button id="fullscreenBtn" class="p-icon-btn" title="Fullscreen" aria-label="Toggle Fullscreen">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <polyline points="9 21 3 21 3 15"></polyline>
+                    <line x1="21" y1="3" x2="14" y2="10"></line>
+                    <line x1="3" y1="21" x2="10" y2="14"></line>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Compact Now-Playing & Reference Toggles (No "Clean Screen" text) -->
+        <section class="now-playing-strip">
+          <div id="nowPlayingTitle" class="now-playing-title">Select a lecture below</div>
+          <div class="compact-controls-line">
+            <button type="button" id="autoPlayToggle" class="micro-toggle-btn active">
+              <span class="check-mark">&#10003;</span>
+              <span>Auto Play</span>
+            </button>
+            <button type="button" id="autoNextToggle" class="micro-toggle-btn active">
+              <span class="check-mark">&#10003;</span>
+              <span>Auto Next</span>
+            </button>
+            <button type="button" id="prevLectureBtn" class="micro-nav-btn" disabled>
+              <span>&#9664;| Prev</span>
+            </button>
+            <button type="button" id="nextLectureBtn" class="micro-nav-btn" disabled>
+              <span>Next |&#9654;</span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Bottom Section: Search Bar (with Square Fullscreen/Minimize Toggle) + Independent Scrollable Lecture Box -->
+      <section class="library-section">
+        <div class="search-box-wrap">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input id="lectureSearchInput" class="search-input" type="text" placeholder="Search lecture number or topic..." />
+          <button type="button" id="searchClearBtn" class="search-clear-btn" aria-label="Clear search">&times;</button>
+          <button type="button" id="starFilterBtn" class="bar-tool-btn" title="Filter starred lectures" aria-label="Filter starred">
+            <span>&#9733;</span>
+          </button>
+          <!-- Square Expand / Minimize Toggle for Lecture Section -->
+          <button type="button" id="expandLecturesBtn" class="bar-tool-btn" title="Expand or minimize lecture list" aria-label="Expand or minimize lecture list">
+            <svg id="expandLecturesIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div id="lectureBoxContainer" class="lecture-box-container">
+          <div class="empty-list-msg">Unlock Kaccāna to load lectures.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= MANUAL ACCOUNT CREATION / SIGN IN MODAL ================= -->
+  <div id="authModalBackdrop" class="modal-backdrop">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <div class="modal-header">
+        <h2 id="authModalTitle" class="modal-title">Create Account / Sign In</h2>
+        <button type="button" id="closeAuthModalBtn" class="drawer-close" aria-label="Close sign in">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="manualAccountForm" autocomplete="off">
+        <div class="field-group">
+          <label class="field-label" for="accountHandleInput">
+            <span>Username / Handle</span>
+          </label>
+          <input id="accountHandleInput" class="text-input" type="text" maxlength="30" placeholder="e.g. @vijay" style="padding-right:13px;" required />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="accountPasscodeInput">
+            <span>Account Password (Stored Locally)</span>
+          </label>
+          <input id="accountPasscodeInput" class="text-input" type="password" maxlength="40" placeholder="Create or enter password" style="padding-right:13px;" required />
+        </div>
+
+        <div class="avatar-picker-box">
+          <div style="font-size:0.78rem; font-weight:600; color:var(--text-secondary);">Choose Avatar</div>
+          <div id="signupAvatarGrid" class="avatar-grid"></div>
+        </div>
+
+        <div id="authFormError" class="lock-error" style="margin-bottom:10px;"></div>
+
+        <button type="submit" class="unlock-btn" id="manualAccountSubmitBtn">
+          <span>Create Account &amp; Sign In</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= PROFILE & PROGRESS ANALYTICS MODAL ================= -->
+  <div id="profileModalBackdrop" class="modal-backdrop">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+      <div class="modal-header">
+        <h2 id="profileModalTitle" class="modal-title">Your Profile</h2>
+        <button type="button" id="closeProfileModalBtn" class="drawer-close" aria-label="Close profile">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="profile-hero-card">
+        <div id="profileAvatarLarge" class="profile-avatar-lg"></div>
+        <div style="flex:1; min-width:0;">
+          <input id="profileNameInput" class="profile-handle-input" type="text" maxlength="32" value="@student" />
+          <div class="autosync-pill">
+            <span class="pulse-dot"></span>
+            <span id="profileSyncTimestamp">Auto-Synced &bull; Ready</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div id="statWatchedCount" class="stat-num watched-col">0</div>
+          <div class="stat-label">Watched</div>
+        </div>
+        <div class="stat-box">
+          <div id="statRemainingCount" class="stat-num rem-col">0</div>
+          <div class="stat-label">Remaining</div>
+        </div>
+        <div class="stat-box">
+          <div id="statTotalCount" class="stat-num">0</div>
+          <div class="stat-label">Total</div>
+        </div>
+      </div>
+
+      <div class="overall-bar-wrap">
+        <div class="overall-bar-header">
+          <span>Overall Study Completion</span>
+          <span id="statPercentLabel">0%</span>
+        </div>
+        <div class="overall-bar-track">
+          <div id="statProgressFill" class="overall-bar-fill" style="width:0%;"></div>
+        </div>
+      </div>
+
+      <div id="profileSubjectStats" class="subject-stats-list"></div>
+
+      <div class="avatar-picker-box">
+        <div style="font-size:0.78rem; font-weight:600; color:var(--text-secondary);">Profile Avatar</div>
+        <div id="avatarGrid" class="avatar-grid"></div>
+        <label class="upload-photo-label">
+          <input type="file" id="uploadAvatarInput" accept="image/*" style="display:none;" />
+          <span>Upload Personal Photo</span>
+        </label>
+      </div>
+
+      <div class="profile-actions-row">
+        <button type="button" id="signOutBtn" class="btn-secondary">Sign Out</button>
+        <button type="button" id="deleteProfileBtn" class="btn-danger">Delete Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      // Persistent keys (Account + Progress stay until history cleared or Delete Profile clicked)
+      const STORAGE_KEYS = {
+        PROGRESS: "kaccana_progress_v3",
+        PROFILE: "kaccana_profile_v3",
+        PREFS: "kaccana_prefs_v3"
+      };
+
+      // Session-only keys (Wiped automatically when browser closes)
+      const SESSION_KEYS = {
+        API_KEY: "kaccana_sess_api_key",
+        ROOT_ID: "kaccana_sess_root_id",
+        CLIENT_ID: "kaccana_sess_client_id",
+        CACHE: "kaccana_sess_index_cache"
+      };
+
+      const BUILTIN_AVATARS = [
+        `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f3f4f6" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/></svg>`,
+        `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="1.8"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>`,
+        `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.8"><circle cx="12" cy="12" r="5"/><path d="M2 12h20"/></svg>`,
+        `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+        `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f472b6" stroke-width="1.8"><path d="M2 12c2-6 5-6 7 0s5 6 7 0 5-6 6 0"/></svg>`,
+        `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.8"><polygon points="12 3 22 20 2 20"/></svg>`,
+        `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8"><path d="M6 4v7a6 6 0 0 0 12 0V4"/><line x1="4" y1="4" x2="8" y2="4"/><line x1="16" y1="4" x2="20" y2="4"/></svg>`,
+        `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f5f2eb" stroke-width="1.8"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`
+      ];
+
+      const state = {
+        apiKey: sessionStorage.getItem(SESSION_KEYS.API_KEY) || "",
+        rootFolderId: sessionStorage.getItem(SESSION_KEYS.ROOT_ID) || "",
+        oauthClientId: sessionStorage.getItem(SESSION_KEYS.CLIENT_ID) || "",
+        oauthToken: "",
+        subjects: [],
+        activeSubjectId: "",
+        activeLectureId: "",
+        searchQuery: "",
+        onlyStarred: false,
+        hudHidden: false,
+        lecturesExpanded: false,
+        signupAvatarIndex: 0,
+        prefs: {
+          autoPlay: true,
+          autoNext: true,
+          playbackRate: 1.0
+        },
+        progress: {
+          watched: {},        // { [lectureId]: true }
+          watchSeconds: {},   // { [lectureId]: cumulativeActiveSeconds }
+          positions: {},      // { [lectureId]: { time, duration, updatedAt } }
+          starred: {},        // { [lectureId]: true }
+          lastPlayed: null,
+          updatedAt: 0
+        },
+        profile: {
+          exists: false,
+          signedIn: false,
+          name: "",
+          passcode: "",
+          avatarIndex: 0,
+          customAvatarDataUrl: "",
+          lastSyncedAt: 0
+        }
+      };
+
+      let autoSyncTimer = null;
+      let lastTapTime = 0;
+      let singleTapTimer = null;
+      let lastVideoTickTime = null;
+
+      // ================== TITLE CLEANING & LECTURE NUMBER SORTING ==================
+      function cleanLectureTitle(rawName) {
+        if (!rawName) return "Untitled Lecture";
+        let name = String(rawName).trim();
+        name = name.replace(/\.(mp4|mkv|webm|mov|m4v|avi|flv|ts)$/i, "");
+        name = name.replace(/^(?:copy\s+of\s+)+/i, "");
+        name = name.replace(/\s*\[[A-Za-z0-9_-]{6,}\]\s*/g, " ").trim();
+        name = name.replace(/^\d{1,4}\s*[-.)]\s*(?=(?:zero\s+)?lecture\b)/i, "");
+        return name.replace(/\s{2,}/g, " ").trim();
+      }
+
+      function extractLectureSortKey(cleanTitle) {
+        const lower = cleanTitle.toLowerCase();
+        const zeroMatch = lower.match(/zero\s*lecture\s*[-:|]?\s*(\d+)?/i);
+        if (zeroMatch) {
+          const sub = zeroMatch[1] ? parseInt(zeroMatch[1], 10) : 0;
+          return { primary: 0, secondary: sub };
+        }
+        const lecMatch = lower.match(/\b(?:lecture|lec)\s*[-:|]?\s*(\d+)/i);
+        if (lecMatch) {
+          const mainNum = parseInt(lecMatch[1], 10);
+          const tailPart = lower.match(/[-|]\s*(\d+)\s*$/);
+          const subNum = tailPart ? parseInt(tailPart[1], 10) : 0;
+          return { primary: mainNum, secondary: subNum };
+        }
+        const leadMatch = lower.match(/^(\d+)/);
+        if (leadMatch) {
+          return { primary: parseInt(leadMatch[1], 10), secondary: 0 };
+        }
+        return { primary: Number.MAX_SAFE_INTEGER, secondary: 0 };
+      }
+
+      function sortLecturesByNumber(lectures) {
+        return lectures.slice().sort((a, b) => {
+          if (a.orderKey.primary !== b.orderKey.primary) {
+            return a.orderKey.primary - b.orderKey.primary;
+          }
+          if (a.orderKey.secondary !== b.orderKey.secondary) {
+            return a.orderKey.secondary - b.orderKey.secondary;
+          }
+          return a.title.localeCompare(b.title, undefined, { numeric: true, sensitivity: "base" });
+        });
+      }
+
+      // ================== PERSISTENCE & AUTOMATED SYNC ==================
+      function loadLocalState() {
+        try {
+          // Clean up any legacy persistent credential keys so nothing leaks across browser restarts
+          localStorage.removeItem("kaccana_root_folder_id");
+          localStorage.removeItem("kaccana_oauth_client_id");
+          localStorage.removeItem("kaccana_drive_index_v2");
+
+          const savedPrefs = JSON.parse(localStorage.getItem(STORAGE_KEYS.PREFS) || "null");
+          if (savedPrefs) {
+            state.prefs.autoPlay = savedPrefs.autoPlay !== false;
+            state.prefs.autoNext = savedPrefs.autoNext !== false;
+            const r = Number(savedPrefs.playbackRate);
+            state.prefs.playbackRate = (r >= 1 && r <= 3) ? r : 1.0;
+          }
+
+          const savedProg = JSON.parse(localStorage.getItem(STORAGE_KEYS.PROGRESS) || "null");
+          if (savedProg) {
+            state.progress.watched = savedProg.watched || {};
+            state.progress.watchSeconds = savedProg.watchSeconds || {};
+            state.progress.positions = savedProg.positions || {};
+            state.progress.starred = savedProg.starred || {};
+            state.progress.lastPlayed = savedProg.lastPlayed || null;
+            state.progress.updatedAt = savedProg.updatedAt || 0;
+          }
+
+          const savedProf = JSON.parse(localStorage.getItem(STORAGE_KEYS.PROFILE) || "null");
+          if (savedProf) Object.assign(state.profile, savedProf);
+
+          const cachedSubjects = JSON.parse(sessionStorage.getItem(SESSION_KEYS.CACHE) || "null");
+          if (Array.isArray(cachedSubjects) && cachedSubjects.length > 0) {
+            state.subjects = cachedSubjects.map(sub => ({
+              ...sub,
+              lectures: sortLecturesByNumber(
+                (sub.lectures || []).map(l => {
+                  const title = cleanLectureTitle(l.rawName || l.title);
+                  return { ...l, title, orderKey: extractLectureSortKey(title) };
+                })
+              )
+            }));
+            state.activeSubjectId = state.subjects[0].id;
+          }
+        } catch (err) {
+          console.warn("State restore warning:", err);
+        }
+      }
+
+      function saveLocalProgress() {
+        state.progress.updatedAt = Date.now();
+        localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(state.progress));
+      }
+
+      function saveLocalProfile() {
+        localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(state.profile));
+      }
+
+      function saveLocalPrefs() {
+        localStorage.setItem(STORAGE_KEYS.PREFS, JSON.stringify(state.prefs));
+      }
+
+      function scheduleAutoSync() {
+        saveLocalProgress();
+        updateSyncIndicator("Syncing...");
+        clearTimeout(autoSyncTimer);
+        autoSyncTimer = setTimeout(async () => {
+          try {
+            if (state.oauthToken) {
+              await syncToGoogleDriveAppData();
+            }
+            state.profile.lastSyncedAt = Date.now();
+            if (state.profile.exists) saveLocalProfile();
+            const tStr = new Date(state.profile.lastSyncedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+            updateSyncIndicator(`Auto-Synced • ${tStr}`);
+          } catch (err) {
+            updateSyncIndicator("Saved Locally");
+          }
+        }, 1200);
+      }
+
+      function updateSyncIndicator(label) {
+        const menuEl = document.getElementById("menuSyncStatus");
+        const profEl = document.getElementById("profileSyncTimestamp");
+        if (menuEl) menuEl.textContent = label.includes("Synced") ? "Synced" : label;
+        if (profEl) profEl.textContent = label;
+      }
+
+      // ================== DRIVE INDEX FETCHER ==================
+      async function driveFetchJson(url) {
+        const res = await fetch(url);
+        if (!res.ok) {
+          const errBody = await res.json().catch(() => ({}));
+          const msg = errBody?.error?.message || `HTTP ${res.status}`;
+          throw new Error(msg);
+        }
+        return res.json();
+      }
+
+      async function fetchAllDriveChildren(folderId, queryExtra) {
+        let items = [];
+        let pageToken = "";
+        do {
+          const q = encodeURIComponent(`'${folderId}' in parents and trashed = false and (${queryExtra})`);
+          const fields = encodeURIComponent("nextPageToken, files(id, name, mimeType, size)");
+          let url = `https://www.googleapis.com/drive/v3/files?q=${q}&fields=${fields}&pageSize=1000&supportsAllDrives=true&includeItemsFromAllDrives=true&key=${encodeURIComponent(state.apiKey)}`;
+          if (pageToken) url += `&pageToken=${encodeURIComponent(pageToken)}`;
+          const data = await driveFetchJson(url);
+          if (Array.isArray(data.files)) {
+            items = items.concat(data.files);
+          }
+          pageToken = data.nextPageToken || "";
+        } while (pageToken);
+        return items;
+      }
+
+      async function loadSubjectsFromDrive() {
+        if (!state.apiKey || !state.rootFolderId) return;
+        const rootId = state.rootFolderId.trim();
+
+        const menuSyncStatus = document.getElementById("menuSyncStatus");
+        if (menuSyncStatus) menuSyncStatus.textContent = "Loading...";
+
+        const subfolders = await fetchAllDriveChildren(
+          rootId,
+          "mimeType = 'application/vnd.google-apps.folder'"
+        );
+
+        const loadedSubjects = [];
+
+        if (subfolders.length > 0) {
+          subfolders.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }));
+          for (const folder of subfolders) {
+            const videoFiles = await fetchAllDriveChildren(
+              folder.id,
+              "mimeType contains 'video/' or name contains '.mp4' or name contains '.mkv' or name contains '.webm'"
+            );
+            const cleanedLectures = sortLecturesByNumber(
+              videoFiles.map(f => {
+                const title = cleanLectureTitle(f.name);
+                return {
+                  id: f.id,
+                  rawName: f.name,
+                  title,
+                  orderKey: extractLectureSortKey(title)
+                };
+              })
+            );
+            loadedSubjects.push({
+              id: folder.id,
+              name: folder.name.trim(),
+              lectures: cleanedLectures
+            });
+          }
+        } else {
+          const rootMeta = await driveFetchJson(
+            `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(rootId)}?fields=id,name&supportsAllDrives=true&key=${encodeURIComponent(state.apiKey)}`
+          );
+          const videoFiles = await fetchAllDriveChildren(
+            rootId,
+            "mimeType contains 'video/' or name contains '.mp4' or name contains '.mkv' or name contains '.webm'"
+          );
+          const cleanedLectures = sortLecturesByNumber(
+            videoFiles.map(f => {
+              const title = cleanLectureTitle(f.name);
+              return {
+                id: f.id,
+                rawName: f.name,
+                title,
+                orderKey: extractLectureSortKey(title)
+              };
+            })
+          );
+          loadedSubjects.push({
+            id: rootMeta.id || rootId,
+            name: rootMeta.name || "Study Lectures",
+            lectures: cleanedLectures
+          });
+        }
+
+        state.subjects = loadedSubjects;
+        sessionStorage.setItem(SESSION_KEYS.CACHE, JSON.stringify(loadedSubjects));
+
+        if (!state.subjects.some(s => s.id === state.activeSubjectId) && state.subjects.length > 0) {
+          state.activeSubjectId = state.subjects[0].id;
+        }
+
+        if (menuSyncStatus) menuSyncStatus.textContent = "Synced";
+        renderSubjectsDrawer();
+        renderLectureList();
+        updateResumePill();
+        updateProfileStatsUI();
+      }
+
+      async function syncToGoogleDriveAppData() {
+        if (!state.oauthToken) return;
+        const payload = JSON.stringify({
+          profile: state.profile,
+          progress: state.progress
+        });
+        const listRes = await fetch(
+          "https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=name%3D'kaccana_sync.json'&fields=files(id)",
+          { headers: { Authorization: `Bearer ${state.oauthToken}` } }
+        );
+        const listData = await listRes.json();
+        const existingId = listData?.files?.[0]?.id;
+
+        if (existingId) {
+          await fetch(`https://www.googleapis.com/upload/drive/v3/files/${existingId}?uploadType=media`, {
+            method: "PATCH",
+            headers: {
+              Authorization: `Bearer ${state.oauthToken}`,
+              "Content-Type": "application/json"
+            },
+            body: payload
+          });
+        } else {
+          const boundary = "kaccana_boundary_2026";
+          const body =
+            `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n` +
+            JSON.stringify({ name: "kaccana_sync.json", parents: ["appDataFolder"] }) +
+            `\r\n--${boundary}\r\nContent-Type: application/json\r\n\r\n` +
+            payload +
+            `\r\n--${boundary}--`;
+          await fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart", {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${state.oauthToken}`,
+              "Content-Type": `multipart/related; boundary=${boundary}`
+            },
+            body
+          });
+        }
+      }
+
+      async function deleteGoogleDriveAppData() {
+        if (!state.oauthToken) return;
+        const listRes = await fetch(
+          "https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=name%3D'kaccana_sync.json'&fields=files(id)",
+          { headers: { Authorization: `Bearer ${state.oauthToken}` } }
+        );
+        const listData = await listRes.json();
+        const existingId = listData?.files?.[0]?.id;
+        if (existingId) {
+          await fetch(`https://www.googleapis.com/drive/v3/files/${existingId}`, {
+            method: "DELETE",
+            headers: { Authorization: `Bearer ${state.oauthToken}` }
+          });
+        }
+      }
+
+      // ================== SMART WATCH-TIME THRESHOLD & CASCADE RULE ==================
+      // Rule:
+      // - If lecture duration >= 1 hour (3600s): user must stay actively watching at least 30 min (1800s).
+      // - If lecture duration < 1 hour: user must watch at least 50% of the lecture duration (same 30m/60m ratio).
+      // - Only AFTER this threshold is met on Lecture N does Lecture N + all previous lectures (0..N-1) become watched.
+      // - Otherwise, previously watched/unwatched statuses remain unchanged!
+      function getRequiredWatchThresholdSeconds(durationSec) {
+        if (!isFinite(durationSec) || durationSec <= 0) return Infinity;
+        if (durationSec >= 3600) {
+          return 1800; // 30 minutes for lectures 1 hour or longer
+        }
+        return durationSec * 0.5; // 50% ratio for shorter lectures (e.g. 10 min for a 20 min lecture)
+      }
+
+      function evaluateWatchThreshold(lectureId, durationSec) {
+        const subject = getActiveSubject();
+        if (!subject) return;
+        const idx = subject.lectures.findIndex(l => l.id === lectureId);
+        if (idx === -1) return;
+
+        const watchedSec = state.progress.watchSeconds[lectureId] || 0;
+        const requiredSec = getRequiredWatchThresholdSeconds(durationSec);
+
+        if (watchedSec >= requiredSec) {
+          let changed = false;
+          if (!state.progress.watched[lectureId]) {
+            state.progress.watched[lectureId] = true;
+            changed = true;
+          }
+          // Cascade watched status to all earlier lectures (0 .. idx - 1)
+          for (let i = 0; i < idx; i++) {
+            const prevId = subject.lectures[i].id;
+            if (!state.progress.watched[prevId]) {
+              state.progress.watched[prevId] = true;
+              changed = true;
+            }
+          }
+          if (changed) {
+            renderSubjectsDrawer();
+            renderLectureList();
+            scheduleAutoSync();
+          }
+        }
+      }
+
+      // ================== PLAYBACK ==================
+      function getActiveSubject() {
+        return state.subjects.find(s => s.id === state.activeSubjectId) || state.subjects[0] || null;
+      }
+
+      function playLectureById(lectureId, resumeSeconds = 0) {
+        const subject = getActiveSubject();
+        if (!subject) return;
+        const idx = subject.lectures.findIndex(l => l.id === lectureId);
+        if (idx === -1) return;
+
+        // Note: Do NOT auto-mark previous lectures on click! Wait until the 30-min / 50% watch threshold is met.
+        const lecture = subject.lectures[idx];
+        state.activeLectureId = lecture.id;
+        lastVideoTickTime = null;
+
+        state.progress.lastPlayed = {
+          subjectId: subject.id,
+          lectureId: lecture.id,
+          time: resumeSeconds || (state.progress.positions[lecture.id]?.time || 0)
+        };
+
+        const video = document.getElementById("videoPlayer");
+        const emptyState = document.getElementById("playerEmptyState");
+        emptyState.classList.add("hidden");
+
+        document.getElementById("playerHudTitle").textContent = lecture.title;
+        document.getElementById("nowPlayingTitle").textContent = lecture.title;
+
+        const streamUrl = `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(lecture.id)}?alt=media&key=${encodeURIComponent(state.apiKey)}`;
+        video.src = streamUrl;
+        video.playbackRate = state.prefs.playbackRate;
+
+        const targetStart = resumeSeconds > 0
+          ? resumeSeconds
+          : (state.progress.positions[lecture.id]?.time || 0);
+
+        video.onloadedmetadata = () => {
+          if (targetStart > 2 && targetStart < video.duration - 5) {
+            video.currentTime = targetStart;
+          }
+          if (state.prefs.autoPlay) {
+            video.play().catch(() => {});
+          }
+        };
+
+        updatePrevNextButtons();
+        renderSubjectsDrawer();
+        renderLectureList();
+        scheduleAutoSync();
+      }
+
+      function updatePrevNextButtons() {
+        const subject = getActiveSubject();
+        const prevBtn = document.getElementById("prevLectureBtn");
+        const nextBtn = document.getElementById("nextLectureBtn");
+        if (!subject || !state.activeLectureId) {
+          prevBtn.disabled = true;
+          nextBtn.disabled = true;
+          return;
+        }
+        const idx = subject.lectures.findIndex(l => l.id === state.activeLectureId);
+        prevBtn.disabled = idx <= 0;
+        nextBtn.disabled = idx === -1 || idx >= subject.lectures.length - 1;
+      }
+
+      // ================== SPEED STEPPER (1x MIN TO 3x MAX, STEP 0.5) ==================
+      function updateSpeedUI() {
+        const rate = state.prefs.playbackRate;
+        const label = document.getElementById("speedValLabel");
+        const downBtn = document.getElementById("speedDownBtn");
+        const upBtn = document.getElementById("speedUpBtn");
+        const video = document.getElementById("videoPlayer");
+
+        label.textContent = `${Number.isInteger(rate) ? rate : rate.toFixed(1)}x`;
+        downBtn.disabled = rate <= 1.0;
+        upBtn.disabled = rate >= 3.0;
+        if (video) video.playbackRate = rate;
+      }
+
+      // ================== RENDERING UI ==================
+      function renderSubjectsDrawer() {
+        const container = document.getElementById("subjectListContainer");
+        const badge = document.getElementById("drawerTotalBadge");
+        if (!container) return;
+
+        let grandTotal = 0;
+        let grandWatched = 0;
+
+        if (state.subjects.length === 0) {
+          badge.textContent = "0/0";
+          container.innerHTML = `<div style="font-size:0.8rem; color:var(--text-secondary); padding:8px 2px;">No sources loaded yet.</div>`;
+          return;
+        }
+
+        container.innerHTML = state.subjects.map(sub => {
+          const total = sub.lectures.length;
+          const watched = sub.lectures.filter(l => state.progress.watched[l.id]).length;
+          grandTotal += total;
+          grandWatched += watched;
+          const isActive = sub.id === state.activeSubjectId;
+          return `
+            <button type="button" class="subject-item ${isActive ? "active" : ""}" data-sub-id="${escapeHtml(sub.id)}">
+              <div class="subject-item-info">
+                <div class="subject-item-name">${escapeHtml(sub.name)}</div>
+                <div class="subject-item-meta">${watched} / ${total} lectures</div>
+              </div>
+              <span class="radio-dot"></span>
+            </button>
+          `;
+        }).join("");
+
+        badge.textContent = `${grandWatched}/${grandTotal}`;
+
+        container.querySelectorAll(".subject-item").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.activeSubjectId = btn.getAttribute("data-sub-id");
+            renderSubjectsDrawer();
+            renderLectureList();
+            updatePrevNextButtons();
+            closeDrawer();
+          });
+        });
+      }
+
+      function renderLectureList() {
+        const box = document.getElementById("lectureBoxContainer");
+        const subject = getActiveSubject();
+
+        if (!subject || subject.lectures.length === 0) {
+          box.innerHTML = `<div class="empty-list-msg">No lectures found in this subject. Open the top-left menu to check External Sources or refresh.</div>`;
+          return;
+        }
+
+        const q = state.searchQuery.trim().toLowerCase();
+        const filtered = subject.lectures.filter(lec => {
+          if (state.onlyStarred && !state.progress.starred[lec.id]) return false;
+          if (q && !lec.title.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          box.innerHTML = `<div class="empty-list-msg">No lectures match "${escapeHtml(state.searchQuery)}".</div>`;
+          return;
+        }
+
+        box.innerHTML = filtered.map(lec => {
+          const isWatched = !!state.progress.watched[lec.id];
+          const isPlaying = lec.id === state.activeLectureId;
+          const isStarred = !!state.progress.starred[lec.id];
+          const pos = state.progress.positions[lec.id];
+          let pct = 0;
+          if (isWatched) pct = 100;
+          else if (pos && pos.duration > 0) pct = Math.min(98, Math.round((pos.time / pos.duration) * 100));
+
+          const checkIcon = isWatched
+            ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+            : isPlaying
+              ? `<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"></polygon></svg>`
+              : ``;
+
+          return `
+            <div class="lecture-row ${isWatched ? "is-watched" : ""} ${isPlaying ? "is-playing" : ""}" data-lec-id="${escapeHtml(lec.id)}">
+              <div class="lecture-row-left">
+                <span class="watch-indicator">${checkIcon}</span>
+                <span class="lecture-title">${escapeHtml(lec.title)}</span>
+              </div>
+              <button type="button" class="row-star-btn ${isStarred ? "starred" : ""}" data-star-id="${escapeHtml(lec.id)}" aria-label="Star lecture">
+                ${isStarred ? "&#9733;" : "&#9734;"}
+              </button>
+              ${pct > 0 ? `<div class="row-progress-track"><div class="row-progress-fill" style="width:${pct}%;"></div></div>` : ""}
+            </div>
+          `;
+        }).join("");
+
+        box.querySelectorAll(".lecture-row").forEach(row => {
+          row.addEventListener("click", (e) => {
+            if (e.target.closest(".row-star-btn")) return;
+            const lecId = row.getAttribute("data-lec-id");
+            // If user was in expanded lecture list mode, restore player so they can watch immediately
+            if (state.lecturesExpanded) {
+              setLecturesExpanded(false);
+            }
+            playLectureById(lecId);
+          });
+        });
+
+        box.querySelectorAll(".row-star-btn").forEach(starBtn => {
+          starBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const id = starBtn.getAttribute("data-star-id");
+            if (state.progress.starred[id]) {
+              delete state.progress.starred[id];
+            } else {
+              state.progress.starred[id] = true;
+            }
+            renderLectureList();
+            scheduleAutoSync();
+          });
+        });
+      }
+
+      function updateResumePill() {
+        const btn = document.getElementById("resumeQuickBtn");
+        const lp = state.progress.lastPlayed;
+        if (!lp || !lp.lectureId) {
+          btn.style.display = "none";
+          return;
+        }
+        const sub = state.subjects.find(s => s.id === lp.subjectId);
+        const lec = sub?.lectures.find(l => l.id === lp.lectureId);
+        if (!lec) {
+          btn.style.display = "none";
+          return;
+        }
+        const mins = Math.floor((lp.time || 0) / 60);
+        const secs = Math.floor((lp.time || 0) % 60).toString().padStart(2, "0");
+        btn.textContent = `Resume: ${lec.title} @ ${mins}:${secs}`;
+        btn.style.display = "inline-block";
+        btn.onclick = () => {
+          state.activeSubjectId = sub.id;
+          renderSubjectsDrawer();
+          playLectureById(lec.id, lp.time || 0);
+        };
+      }
+
+      function updateHeaderAuthUI() {
+        const btn = document.getElementById("headerAuthBtn");
+        if (!state.profile.signedIn || !state.profile.exists) {
+          btn.className = "signin-btn";
+          btn.innerHTML = `
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Sign In</span>
+          `;
+        } else {
+          btn.className = "profile-chip";
+          const avatarHtml = state.profile.customAvatarDataUrl
+            ? `<img src="${state.profile.customAvatarDataUrl}" alt="Avatar" />`
+            : BUILTIN_AVATARS[state.profile.avatarIndex % BUILTIN_AVATARS.length];
+          btn.innerHTML = `
+            <span class="profile-chip-avatar">${avatarHtml}</span>
+            <span class="profile-chip-name">${escapeHtml(state.profile.name)}</span>
+          `;
+        }
+      }
+
+      function updateProfileStatsUI() {
+        let total = 0;
+        let watched = 0;
+
+        const breakdownEl = document.getElementById("profileSubjectStats");
+        const rowsHtml = state.subjects.map(sub => {
+          const sTot = sub.lectures.length;
+          const sWatch = sub.lectures.filter(l => state.progress.watched[l.id]).length;
+          total += sTot;
+          watched += sWatch;
+          return `
+            <div class="subject-stat-row">
+              <span>${escapeHtml(sub.name)}</span>
+              <span>${sWatch} / ${sTot}</span>
+            </div>
+          `;
+        }).join("");
+
+        const remaining = Math.max(0, total - watched);
+        const pct = total > 0 ? Math.round((watched / total) * 100) : 0;
+
+        document.getElementById("statWatchedCount").textContent = watched;
+        document.getElementById("statRemainingCount").textContent = remaining;
+        document.getElementById("statTotalCount").textContent = total;
+        document.getElementById("statPercentLabel").textContent = `${pct}%`;
+        document.getElementById("statProgressFill").style.width = `${pct}%`;
+        if (breakdownEl) breakdownEl.innerHTML = rowsHtml;
+
+        const lgAvatar = document.getElementById("profileAvatarLarge");
+        if (lgAvatar) {
+          lgAvatar.innerHTML = state.profile.customAvatarDataUrl
+            ? `<img src="${state.profile.customAvatarDataUrl}" alt="Profile" />`
+            : BUILTIN_AVATARS[state.profile.avatarIndex % BUILTIN_AVATARS.length];
+        }
+      }
+
+      function renderAvatarGrid(targetGridId, selectedIdx, onPick) {
+        const grid = document.getElementById(targetGridId);
+        grid.innerHTML = BUILTIN_AVATARS.map((svg, idx) => `
+          <button type="button" class="avatar-option ${selectedIdx === idx ? "selected" : ""}" data-av-idx="${idx}">
+            ${svg}
+          </button>
+        `).join("");
+
+        grid.querySelectorAll(".avatar-option").forEach(btn => {
+          btn.addEventListener("click", () => {
+            onPick(parseInt(btn.getAttribute("data-av-idx"), 10));
+          });
+        });
+      }
+
+      // ================== EXPAND / MINIMIZE LECTURE LIST TOGGLE ==================
+      function setLecturesExpanded(expanded) {
+        state.lecturesExpanded = expanded;
+        const appMain = document.getElementById("appMain");
+        const expandBtn = document.getElementById("expandLecturesBtn");
+        const icon = document.getElementById("expandLecturesIcon");
+
+        appMain.classList.toggle("lectures-expanded", expanded);
+        expandBtn.classList.toggle("active", expanded);
+
+        if (expanded) {
+          // Minimize inward corners icon
+          icon.innerHTML = `
+            <polyline points="4 14 10 14 10 20"></polyline>
+            <polyline points="20 10 14 10 14 4"></polyline>
+            <line x1="14" y1="10" x2="21" y2="3"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          `;
+        } else {
+          // Expand outward corners icon (matches player fullscreen button)
+          icon.innerHTML = `
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          `;
+        }
+      }
+
+      // ================== PLAYER HUD & PLAY/PAUSE ==================
+      function setHudHidden(hidden) {
+        state.hudHidden = hidden;
+        document.getElementById("playerWrapper").classList.toggle("hud-hidden", hidden);
+      }
+
+      function togglePlayPause() {
+        const video = document.getElementById("videoPlayer");
+        if (!video.src) return;
+        if (video.paused) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      }
+
+      function syncPlayIcons() {
+        const video = document.getElementById("videoPlayer");
+        const centerBtn = document.getElementById("centerPlayBtn");
+        const barSvg = document.getElementById("barPlaySvg");
+
+        if (video.paused) {
+          centerBtn.classList.remove("playing-hidden");
+          barSvg.innerHTML = `<polygon points="6,4 20,12 6,20"></polygon>`;
+        } else {
+          centerBtn.classList.add("playing-hidden");
+          barSvg.innerHTML = `<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>`;
+        }
+      }
+
+      function formatSeconds(sec) {
+        if (!isFinite(sec) || sec < 0) return "0:00";
+        const h = Math.floor(sec / 3600);
+        const m = Math.floor((sec % 3600) / 60);
+        const s = Math.floor(sec % 60).toString().padStart(2, "0");
+        return h > 0 ? `${h}:${m.toString().padStart(2, "0")}:${s}` : `${m}:${s}`;
+      }
+
+      // ================== DRAWER & MODAL HELPERS ==================
+      function openDrawer() {
+        document.getElementById("menuToggleBtn").classList.add("active");
+        document.getElementById("menuToggleBtn").setAttribute("aria-expanded", "true");
+        document.getElementById("drawerBackdrop").classList.add("open");
+        document.getElementById("navDrawer").classList.add("open");
+      }
+
+      function closeDrawer() {
+        document.getElementById("menuToggleBtn").classList.remove("active");
+        document.getElementById("menuToggleBtn").setAttribute("aria-expanded", "false");
+        document.getElementById("drawerBackdrop").classList.remove("open");
+        document.getElementById("navDrawer").classList.remove("open");
+      }
+
+      function openAuthModal() {
+        document.getElementById("authFormError").style.display = "none";
+        const handleInput = document.getElementById("accountHandleInput");
+        const passInput = document.getElementById("accountPasscodeInput");
+        const titleEl = document.getElementById("authModalTitle");
+        const submitEl = document.getElementById("manualAccountSubmitBtn").querySelector("span");
+
+        if (state.profile.exists) {
+          titleEl.textContent = "Sign In to Kaccāna";
+          submitEl.textContent = "Sign In";
+          handleInput.value = state.profile.name || "";
+          passInput.value = "";
+        } else {
+          titleEl.textContent = "Create Account";
+          submitEl.textContent = "Create Account & Sign In";
+          handleInput.value = "";
+          passInput.value = "";
+        }
+
+        renderAvatarGrid("signupAvatarGrid", state.signupAvatarIndex, (idx) => {
+          state.signupAvatarIndex = idx;
+          renderAvatarGrid("signupAvatarGrid", state.signupAvatarIndex, () => {});
+        });
+
+        document.getElementById("authModalBackdrop").classList.add("open");
+      }
+
+      function closeAuthModal() {
+        document.getElementById("authModalBackdrop").classList.remove("open");
+      }
+
+      function openProfileModal() {
+        updateProfileStatsUI();
+        renderAvatarGrid(
+          "avatarGrid",
+          state.profile.customAvatarDataUrl ? -1 : state.profile.avatarIndex,
+          (idx) => {
+            state.profile.customAvatarDataUrl = "";
+            state.profile.avatarIndex = idx;
+            saveLocalProfile();
+            openProfileModal();
+            updateHeaderAuthUI();
+            scheduleAutoSync();
+          }
+        );
+        document.getElementById("profileNameInput").value = state.profile.name;
+        document.getElementById("profileModalBackdrop").classList.add("open");
+      }
+
+      function closeProfileModal() {
+        document.getElementById("profileModalBackdrop").classList.remove("open");
+      }
+
+      function wipeSessionCredentialsAndLock() {
+        sessionStorage.removeItem(SESSION_KEYS.API_KEY);
+        sessionStorage.removeItem(SESSION_KEYS.ROOT_ID);
+        sessionStorage.removeItem(SESSION_KEYS.CLIENT_ID);
+        sessionStorage.removeItem(SESSION_KEYS.CACHE);
+
+        state.apiKey = "";
+        state.rootFolderId = "";
+        state.oauthClientId = "";
+        state.subjects = [];
+        state.activeSubjectId = "";
+        state.activeLectureId = "";
+
+        const video = document.getElementById("videoPlayer");
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+
+        document.getElementById("apiKeyInput").value = "";
+        document.getElementById("rootFolderInput").value = "";
+        document.getElementById("drawerRootFolderInput").value = "";
+        document.getElementById("drawerOAuthClientInput").value = "";
+
+        renderSubjectsDrawer();
+        renderLectureList();
+        closeDrawer();
+        document.getElementById("lockScreen").classList.remove("hidden");
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // ================== EVENT WIRING ==================
+      function initEvents() {
+        const lockScreen = document.getElementById("lockScreen");
+        const apiInput = document.getElementById("apiKeyInput");
+        const rootInput = document.getElementById("rootFolderInput");
+        const lockError = document.getElementById("lockError");
+
+        // Ensure inputs start completely blank when locked
+        if (!state.apiKey || !state.rootFolderId) {
+          apiInput.value = "";
+          rootInput.value = "";
+        }
+
+        document.getElementById("toggleKeyVis").addEventListener("click", () => {
+          apiInput.type = apiInput.type === "password" ? "text" : "password";
+        });
+
+        document.getElementById("togglePwdVis").addEventListener("click", () => {
+          rootInput.type = rootInput.type === "password" ? "text" : "password";
+        });
+
+        document.getElementById("unlockForm").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          lockError.style.display = "none";
+          const keyVal = apiInput.value.trim();
+          const pwdVal = rootInput.value.trim();
+          if (!keyVal || !pwdVal) return;
+
+          const submitBtn = document.getElementById("unlockSubmitBtn");
+          submitBtn.disabled = true;
+          submitBtn.querySelector("span").textContent = "Verifying...";
+
+          try {
+            state.apiKey = keyVal;
+            state.rootFolderId = pwdVal;
+            await loadSubjectsFromDrive();
+
+            // Store ONLY in sessionStorage so closing the browser wipes both completely
+            sessionStorage.setItem(SESSION_KEYS.API_KEY, keyVal);
+            sessionStorage.setItem(SESSION_KEYS.ROOT_ID, pwdVal);
+
+            // Clear raw DOM input values immediately
+            apiInput.value = "";
+            rootInput.value = "";
+            lockScreen.classList.add("hidden");
+          } catch (err) {
+            state.apiKey = "";
+            state.rootFolderId = "";
+            lockError.textContent = `Verification failed: ${err.message}`;
+            lockError.style.display = "block";
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.querySelector("span").textContent = "Unlock Kaccāna";
+          }
+        });
+
+        // Hamburger Drawer + Strict Scroll Containment (Prevents scrolling home page underneath)
+        const drawerBackdrop = document.getElementById("drawerBackdrop");
+        const navDrawer = document.getElementById("navDrawer");
+        const drawerBody = document.getElementById("drawerBody");
+
+        document.getElementById("menuToggleBtn").addEventListener("click", () => {
+          const isOpen = navDrawer.classList.contains("open");
+          isOpen ? closeDrawer() : openDrawer();
+        });
+        document.getElementById("drawerCloseBtn").addEventListener("click", closeDrawer);
+        drawerBackdrop.addEventListener("click", closeDrawer);
+
+        drawerBackdrop.addEventListener("touchmove", (e) => {
+          e.preventDefault();
+        }, { passive: false });
+
+        navDrawer.addEventListener("touchmove", (e) => {
+          if (!e.target.closest("#drawerBody")) {
+            e.preventDefault();
+          }
+        }, { passive: false });
+
+        // Prevent scroll chaining at top/bottom bounds of drawerBody
+        let touchStartY = 0;
+        drawerBody.addEventListener("touchstart", (e) => {
+          touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+
+        drawerBody.addEventListener("touchmove", (e) => {
+          const currentY = e.touches[0].clientY;
+          const deltaY = currentY - touchStartY;
+          const atTop = drawerBody.scrollTop <= 0;
+          const atBottom = drawerBody.scrollTop + drawerBody.clientHeight >= drawerBody.scrollHeight - 1;
+          if ((atTop && deltaY > 0) || (atBottom && deltaY < 0)) {
+            e.preventDefault();
+          }
+        }, { passive: false });
+
+        // Unified Sync & Lock Controls inside Drawer
+        document.getElementById("menuSyncBtn").addEventListener("click", async () => {
+          try {
+            await loadSubjectsFromDrive();
+            scheduleAutoSync();
+          } catch (err) {
+            alert("Refresh failed: " + err.message);
+          }
+        });
+
+        document.getElementById("toggleFolderCfgBtn").addEventListener("click", () => {
+          document.getElementById("folderConfigBox").classList.toggle("open");
+        });
+
+        document.getElementById("saveFolderCfgBtn").addEventListener("click", async () => {
+          const newRoot = document.getElementById("drawerRootFolderInput").value.trim();
+          const newClient = document.getElementById("drawerOAuthClientInput").value.trim();
+          if (newRoot) {
+            state.rootFolderId = newRoot;
+            sessionStorage.setItem(SESSION_KEYS.ROOT_ID, newRoot);
+          }
+          state.oauthClientId = newClient;
+          sessionStorage.setItem(SESSION_KEYS.CLIENT_ID, newClient);
+          document.getElementById("drawerRootFolderInput").value = "";
+          try {
+            await loadSubjectsFromDrive();
+            closeDrawer();
+          } catch (err) {
+            alert("Could not load source: " + err.message);
+          }
+        });
+
+        document.getElementById("menuLockBtn").addEventListener("click", () => {
+          wipeSessionCredentialsAndLock();
+        });
+
+        // Manual Account Creation / Sign In Flow (Not One-Click)
+        document.getElementById("headerAuthBtn").addEventListener("click", () => {
+          if (state.profile.signedIn && state.profile.exists) {
+            openProfileModal();
+          } else {
+            openAuthModal();
+          }
+        });
+
+        document.getElementById("closeAuthModalBtn").addEventListener("click", closeAuthModal);
+        document.getElementById("authModalBackdrop").addEventListener("click", (e) => {
+          if (e.target.id === "authModalBackdrop") closeAuthModal();
+        });
+
+        document.getElementById("manualAccountForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const errBox = document.getElementById("authFormError");
+          errBox.style.display = "none";
+
+          let rawHandle = document.getElementById("accountHandleInput").value.trim();
+          const passcode = document.getElementById("accountPasscodeInput").value.trim();
+          if (!rawHandle || !passcode) return;
+
+          const formattedHandle = rawHandle.startsWith("@") ? rawHandle : `@${rawHandle}`;
+
+          if (state.profile.exists) {
+            // Verify against saved local account
+            if (state.profile.name.toLowerCase() !== formattedHandle.toLowerCase() || state.profile.passcode !== passcode) {
+              errBox.textContent = "Username or password does not match your saved account.";
+              errBox.style.display = "block";
+              return;
+            }
+            state.profile.signedIn = true;
+          } else {
+            // Create new manual account stored in localStorage
+            state.profile = {
+              exists: true,
+              signedIn: true,
+              name: formattedHandle,
+              passcode: passcode,
+              avatarIndex: state.signupAvatarIndex,
+              customAvatarDataUrl: "",
+              lastSyncedAt: Date.now()
+            };
+          }
+
+          saveLocalProfile();
+          updateHeaderAuthUI();
+          closeAuthModal();
+          scheduleAutoSync();
+        });
+
+        // Profile Modal Events
+        document.getElementById("closeProfileModalBtn").addEventListener("click", closeProfileModal);
+        document.getElementById("profileModalBackdrop").addEventListener("click", (e) => {
+          if (e.target.id === "profileModalBackdrop") closeProfileModal();
+        });
+
+        document.getElementById("profileNameInput").addEventListener("change", (e) => {
+          const val = e.target.value.trim() || "@student";
+          state.profile.name = val.startsWith("@") ? val : `@${val}`;
+          e.target.value = state.profile.name;
+          saveLocalProfile();
+          updateHeaderAuthUI();
+          scheduleAutoSync();
+        });
+
+        document.getElementById("uploadAvatarInput").addEventListener("change", (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            state.profile.customAvatarDataUrl = String(reader.result || "");
+            saveLocalProfile();
+            openProfileModal();
+            updateHeaderAuthUI();
+            scheduleAutoSync();
+          };
+          reader.readAsDataURL(file);
+        });
+
+        document.getElementById("signOutBtn").addEventListener("click", () => {
+          state.profile.signedIn = false;
+          saveLocalProfile();
+          updateHeaderAuthUI();
+          closeProfileModal();
+        });
+
+        const delBtn = document.getElementById("deleteProfileBtn");
+        let confirmDeleteArmed = false;
+        delBtn.addEventListener("click", async () => {
+          if (!confirmDeleteArmed) {
+            confirmDeleteArmed = true;
+            delBtn.textContent = "Confirm Delete?";
+            setTimeout(() => {
+              confirmDeleteArmed = false;
+              delBtn.textContent = "Delete Profile";
+            }, 4000);
+            return;
+          }
+
+          await deleteGoogleDriveAppData().catch(() => {});
+          localStorage.removeItem(STORAGE_KEYS.PROFILE);
+          localStorage.removeItem(STORAGE_KEYS.PROGRESS);
+
+          state.profile = {
+            exists: false,
+            signedIn: false,
+            name: "",
+            passcode: "",
+            avatarIndex: 0,
+            customAvatarDataUrl: "",
+            lastSyncedAt: 0
+          };
+          state.progress = {
+            watched: {},
+            watchSeconds: {},
+            positions: {},
+            starred: {},
+            lastPlayed: null,
+            updatedAt: 0
+          };
+          confirmDeleteArmed = false;
+          delBtn.textContent = "Delete Profile";
+          updateHeaderAuthUI();
+          renderSubjectsDrawer();
+          renderLectureList();
+          updateResumePill();
+          closeProfileModal();
+        });
+
+        // Video Player Controls & Single-Tap Screenshot HUD Toggle
+        const video = document.getElementById("videoPlayer");
+        const seekSlider = document.getElementById("seekSlider");
+
+        video.addEventListener("click", (e) => {
+          const now = Date.now();
+          const rect = video.getBoundingClientRect();
+          const relX = (e.clientX - rect.left) / rect.width;
+
+          if (now - lastTapTime < 260) {
+            clearTimeout(singleTapTimer);
+            if (relX < 0.35) video.currentTime = Math.max(0, video.currentTime - 10);
+            else if (relX > 0.65) video.currentTime = Math.min(video.duration || 0, video.currentTime + 10);
+          } else {
+            singleTapTimer = setTimeout(() => {
+              setHudHidden(!state.hudHidden);
+            }, 220);
+          }
+          lastTapTime = now;
+        });
+
+        document.getElementById("centerPlayBtn").addEventListener("click", (e) => {
+          e.stopPropagation();
+          togglePlayPause();
+        });
+
+        document.getElementById("barPlayBtn").addEventListener("click", (e) => {
+          e.stopPropagation();
+          togglePlayPause();
+        });
+
+        document.getElementById("rewind10Btn").addEventListener("click", (e) => {
+          e.stopPropagation();
+          video.currentTime = Math.max(0, video.currentTime - 10);
+        });
+
+        document.getElementById("forward10Btn").addEventListener("click", (e) => {
+          e.stopPropagation();
+          video.currentTime = Math.min(video.duration || 0, video.currentTime + 10);
+        });
+
+        // Custom Speed Increaser / Decreaser Bar (1x min, 3x max, step 0.5)
+        document.getElementById("speedDownBtn").addEventListener("click", (e) => {
+          e.stopPropagation();
+          state.prefs.playbackRate = Math.max(1.0, Math.round((state.prefs.playbackRate - 0.5) * 10) / 10);
+          updateSpeedUI();
+          saveLocalPrefs();
+        });
+
+        document.getElementById("speedUpBtn").addEventListener("click", (e) => {
+          e.stopPropagation();
+          state.prefs.playbackRate = Math.min(3.0, Math.round((state.prefs.playbackRate + 0.5) * 10) / 10);
+          updateSpeedUI();
+          saveLocalPrefs();
+        });
+
+        document.getElementById("fullscreenBtn").addEventListener("click", (e) => {
+          e.stopPropagation();
+          const wrapper = document.getElementById("playerWrapper");
+          if (!document.fullscreenElement) {
+            wrapper.requestFullscreen?.().catch(() => {});
+          } else {
+            document.exitFullscreen?.().catch(() => {});
+          }
+        });
+
+        video.addEventListener("play", () => {
+          lastVideoTickTime = performance.now();
+          syncPlayIcons();
+        });
+
+        video.addEventListener("pause", () => {
+          lastVideoTickTime = null;
+          syncPlayIcons();
+        });
+
+        let lastSavedTick = 0;
+        video.addEventListener("timeupdate", () => {
+          if (!video.duration) return;
+          const pct = Math.round((video.currentTime / video.duration) * 1000);
+          seekSlider.value = pct;
+          document.getElementById("timeReadout").textContent =
+            `${formatSeconds(video.currentTime)} / ${formatSeconds(video.duration)}`;
+
+          if (state.activeLectureId) {
+            // Accumulate genuine active watch time on this lecture
+            const nowPerf = performance.now();
+            if (!video.paused && lastVideoTickTime !== null) {
+              const dtSec = (nowPerf - lastVideoTickTime) / 1000;
+              if (dtSec > 0 && dtSec <= 2.5) {
+                state.progress.watchSeconds[state.activeLectureId] =
+                  (state.progress.watchSeconds[state.activeLectureId] || 0) + dtSec;
+              }
+            }
+            lastVideoTickTime = video.paused ? null : nowPerf;
+
+            state.progress.positions[state.activeLectureId] = {
+              time: video.currentTime,
+              duration: video.duration,
+              updatedAt: Date.now()
+            };
+            if (state.progress.lastPlayed) {
+              state.progress.lastPlayed.time = video.currentTime;
+            }
+
+            // Evaluate 30-min (for >=1hr videos) or 50%-ratio (for <1hr videos) watch threshold
+            evaluateWatchThreshold(state.activeLectureId, video.duration);
+
+            if (Date.now() - lastSavedTick > 5000) {
+              lastSavedTick = Date.now();
+              scheduleAutoSync();
+            }
+          }
+        });
+
+        seekSlider.addEventListener("input", () => {
+          if (!video.duration) return;
+          video.currentTime = (seekSlider.value / 1000) * video.duration;
+        });
+
+        video.addEventListener("ended", () => {
+          lastVideoTickTime = null;
+          if (state.activeLectureId && video.duration) {
+            evaluateWatchThreshold(state.activeLectureId, video.duration);
+          }
+          if (state.prefs.autoNext) {
+            const sub = getActiveSubject();
+            const idx = sub?.lectures.findIndex(l => l.id === state.activeLectureId) ?? -1;
+            if (sub && idx >= 0 && idx + 1 < sub.lectures.length) {
+              playLectureById(sub.lectures[idx + 1].id);
+            }
+          }
+        });
+
+        // Compact Reference Toggles & Prev / Next
+        const autoPlayBtn = document.getElementById("autoPlayToggle");
+        const autoNextBtn = document.getElementById("autoNextToggle");
+
+        autoPlayBtn.classList.toggle("active", state.prefs.autoPlay);
+        autoNextBtn.classList.toggle("active", state.prefs.autoNext);
+        updateSpeedUI();
+
+        autoPlayBtn.addEventListener("click", () => {
+          state.prefs.autoPlay = !state.prefs.autoPlay;
+          autoPlayBtn.classList.toggle("active", state.prefs.autoPlay);
+          saveLocalPrefs();
+        });
+
+        autoNextBtn.addEventListener("click", () => {
+          state.prefs.autoNext = !state.prefs.autoNext;
+          autoNextBtn.classList.toggle("active", state.prefs.autoNext);
+          saveLocalPrefs();
+        });
+
+        document.getElementById("prevLectureBtn").addEventListener("click", () => {
+          const sub = getActiveSubject();
+          const idx = sub?.lectures.findIndex(l => l.id === state.activeLectureId) ?? -1;
+          if (sub && idx > 0) playLectureById(sub.lectures[idx - 1].id);
+        });
+
+        document.getElementById("nextLectureBtn").addEventListener("click", () => {
+          const sub = getActiveSubject();
+          const idx = sub?.lectures.findIndex(l => l.id === state.activeLectureId) ?? -1;
+          if (sub && idx >= 0 && idx + 1 < sub.lectures.length) {
+            playLectureById(sub.lectures[idx + 1].id);
+          }
+        });
+
+        // Search, Star Filter & Square Lecture-Section Expand/Minimize Toggle
+        const searchInput = document.getElementById("lectureSearchInput");
+        const clearBtn = document.getElementById("searchClearBtn");
+        const starFilterBtn = document.getElementById("starFilterBtn");
+
+        searchInput.addEventListener("input", () => {
+          state.searchQuery = searchInput.value;
+          clearBtn.classList.toggle("visible", state.searchQuery.length > 0);
+          renderLectureList();
+        });
+
+        clearBtn.addEventListener("click", () => {
+          searchInput.value = "";
+          state.searchQuery = "";
+          clearBtn.classList.remove("visible");
+          renderLectureList();
+        });
+
+        starFilterBtn.addEventListener("click", () => {
+          state.onlyStarred = !state.onlyStarred;
+          starFilterBtn.classList.toggle("active", state.onlyStarred);
+          renderLectureList();
+        });
+
+        document.getElementById("expandLecturesBtn").addEventListener("click", () => {
+          setLecturesExpanded(!state.lecturesExpanded);
+        });
+      }
+
+      // ================== BOOTSTRAP ==================
+      loadLocalState();
+      initEvents();
+      updateHeaderAuthUI();
+      renderSubjectsDrawer();
+      renderLectureList();
+      updateResumePill();
+
+      if (state.apiKey && state.rootFolderId) {
+        document.getElementById("lockScreen").classList.add("hidden");
+        loadSubjectsFromDrive().catch(() => {
+          wipeSessionCredentialsAndLock();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
